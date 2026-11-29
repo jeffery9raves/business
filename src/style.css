@@ -21,6 +21,25 @@ h2 { font-size: clamp(2.6rem, 6vw, 5.5rem); }
 h3 { font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.045em; }
 .wrap { width: min(100% - 10vw, 1320px); margin-inline: auto; }
 .section { padding-block: clamp(4rem, 9vw, 8rem); }
+.vision { background: #171d16; border-bottom: 1px solid var(--line); }
+.vision-layout, .reference-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.vision-statement h2 { font-size: clamp(2.8rem, 5.5vw, 5.5rem); max-width: 14ch; text-wrap: balance; }
+.vision-statement p, .reference-layout h2 + p { margin-top: 1.5rem; max-width: 46ch; }
+.vision-principles { margin: 0; border-top: 2px solid var(--accent); }
+.vision-principles div { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.vision-principles dt { font-size: 1.2rem; font-weight: 650; }
+.vision-principles dd { margin: .45rem 0 0; color: var(--muted); line-height: 1.55; }
+.testimonial { color: #182219; background: #e6eadf; }
+.testimonial .label { color: #415335; }
+.testimonial h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+.testimonial h2 + p { color: #455143; }
+.testimonial .button { margin-top: 1.6rem; color: #f4f7ef; background: #233120; border-color: #233120; }
+.testimonial .button:hover { background: #384c33; }
+.testimonial :focus-visible { outline-color: #425c37; }
+.reference-note { border-left: 2px solid #829772; padding: .5rem 0 .5rem clamp(1.25rem, 3vw, 3rem); }
+.reference-note h3 { font-size: .95rem; line-height: 1.4; letter-spacing: normal; }
+.reference-note p { margin: 1rem 0 1.5rem; color: #233320; font: 400 clamp(1.65rem, 3vw, 2.75rem)/1.17 Georgia, serif; letter-spacing: -.03em; }
+.reference-note a { text-underline-offset: .25em; }
 .label { display: inline-block; color: var(--accent); font: 600 .875rem/1.5 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
 .label + h2 { margin-top: 1.2rem; }
 .skip { position: absolute; z-index: 9; top: .5rem; left: .5rem; padding: .75rem; background: var(--accent); color: #101210; transform: translateY(-150%); }
@@ -115,7 +134,7 @@ dialog h2 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: 1rem; }
   .nav a { padding-block: .65rem; }
   .hero { min-height: 65svh; background-position: 63% center; }
   .hero::before { background: linear-gradient(90deg, #0a0d0bed, #0d130d72); }
-  .section-head, .split, .services { grid-template-columns: 1fr; }
+  .section-head, .split, .services, .vision-layout, .reference-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
   .projects, .fields { grid-template-columns: 1fr; }

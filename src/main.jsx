@@ -66,7 +66,7 @@ const projects = [
 ];
 
 const email = import.meta.env.VITE_CONTACT_EMAIL?.trim();
-const nav = [['Capabilities', 'capabilities'], ['Approach', 'approach'], ['Work', 'work']];
+const nav = [['Vision', 'vision'], ['Services', 'services'], ['Approach', 'approach'], ['Work', 'work'], ['Testimonial', 'testimonial']];
 
 function Brand() {
   return <a className="brand" href="#top"><img src="/kernbeam.svg" width="36" height="36" alt="" /><span>Kernbeam</span></a>;
@@ -148,8 +148,21 @@ function App() {
           <div className="actions"><a className="button" href="#contact">Start a project</a><a className="button secondary" href="#work">Explore our work</a></div>
         </div>
       </section>
-      <section className="section wrap" id="capabilities">
-        <div className="section-head"><div><span className="label">CAPABILITIES</span><h2>From idea to<br />infrastructure.</h2></div><p>Bring us in for a new product, a platform that needs to scale, or a delivery process that needs to get simpler.</p></div>
+      <section className="vision section" id="vision" aria-labelledby="vision-title">
+        <div className="wrap vision-layout">
+          <div className="vision-statement"><span className="label">Our vision</span>
+            <h2 id="vision-title">Software worthy of the decisions people make with it.</h2>
+            <p>When a shipment slips or two contract clauses disagree, someone has to make a call. We design software that puts the evidence in that person’s hands and carries their reasoning forward to the next shift.</p>
+          </div>
+          <dl className="vision-principles">
+            <div><dt>Decisions with a source</dt><dd>Put the original clause, record, or event beside the AI recommendation so the person reviewing it can check the evidence.</dd></div>
+            <div><dt>Room for judgment</dt><dd>Give the operator a way to flag uncertainty, correct an answer, and record why an exception made sense.</dd></div>
+            <div><dt>Continuity across teams</dt><dd>Keep the decision, its owner, and the next step together so a colleague can pick up the work.</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section className="section wrap" id="services" aria-labelledby="services-title">
+        <div className="section-head" id="capabilities"><div><span className="label">Services</span><h2 id="services-title">From idea to<br />infrastructure.</h2></div><p>Bring us in for a new product, a platform that needs to scale, or a delivery process that needs to get simpler.</p></div>
         <div className="services">{services.map(([title, body, details], i) => <article key={title}>
           <span className={`service-icon icon-${i}`} aria-hidden="true" />
           <h3>{title}</h3><p>{body}</p><p className="tags">{details}</p>
@@ -173,6 +186,19 @@ function App() {
             <div className="project-copy"><span className="label">{project.category}</span><h3>{project.name}</h3><p>{project.text}</p><span className="project-link">View concept</span></div>
           </button>
         </article>)}</div>
+      </section>
+      <section className="testimonial section" id="testimonial" aria-labelledby="testimonial-title">
+        <div className="wrap reference-layout">
+          <div><span className="label">Testimonial</span><h2 id="testimonial-title">Project references</h2>
+            <p>Evaluating Kernbeam for a project? Tell us which part of the engagement you’d like a reference to speak to.</p>
+            <a className="button" href="#contact">Ask about a reference</a>
+          </div>
+          <aside className="reference-note" aria-labelledby="reference-question">
+            <h3 id="reference-question">A question for the project owner</h3>
+            <p>What changed for your team on the first day you had to run the system yourselves?</p>
+            <a href="#contact">Share your project experience <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
       </section>
       <Contact />
     </main>
