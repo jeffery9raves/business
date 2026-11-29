@@ -11,6 +11,14 @@ npm ci
 npm run dev
 ```
 
+If Windows PowerShell reports that `npm.ps1` cannot be loaded, use the `.cmd` launcher from the project folder. Run `npm.cmd ci` on first setup or after the lockfile changes, then start the development server.
+
+```powershell
+npm.cmd run dev
+```
+
+Open the local URL Vite prints (usually `http://127.0.0.1:5173`). Leave the server running while you edit `src/main.jsx` or `src/style.css`. Saving a file updates the page automatically. Press Ctrl+C in the terminal to stop the server.
+
 ## Configure and launch
 
 1. Replace the sample studio name, service copy, and concept portfolio with your business details in `src/main.jsx`. Update the title and description in `index.html` and replace `public/mark.svg` with your brand mark.
