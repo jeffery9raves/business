@@ -1,6 +1,6 @@
-# Stratum Studio
+# Kernbeam
 
-React and Vite marketing website for a software engineering studio.
+React and Vite marketing website for a software and AI engineering company.
 
 ## Run locally
 
@@ -19,12 +19,18 @@ npm.cmd run dev
 
 Open the local URL Vite prints (usually `http://127.0.0.1:5173`). Leave the server running while you edit `src/main.jsx` or `src/style.css`. Saving a file updates the page automatically. Press Ctrl+C in the terminal to stop the server.
 
-## Configure and launch
+## Homepage inquiries
 
-1. Replace the sample studio name, service copy, and concept portfolio with your business details in `src/main.jsx`. Update the title and description in `index.html` and replace `public/mark.svg` with your brand mark.
-2. Set `VITE_CONTACT_EMAIL` to your business inbox before building. The form opens an email draft on the visitor’s device. With no inbox configured, it displays a short availability message. If you need direct submissions, connect a form service or server endpoint before launch.
-3. Run `npm ci` followed by `npm run build`. Use `npm run preview` to check the production bundle locally.
-4. Publish the contents of `dist/` to the root of your static host. On a Git-based static host, use `npm run build` as the build command and `dist` as the output directory. Configure `VITE_CONTACT_EMAIL` as a build-time environment variable on the host.
-5. Attach your domain, enable HTTPS, and send yourself a test inquiry from the live site.
+Run the local dev server and submit the form under Contact. With email delivery unconfigured, each submission is saved as a JSON file under `~/.stratum-systems/inquiries/` in your user home directory. The form confirms local storage. Local preview uses the same handler.
 
-The original hero and freight images are included as locally served WebP files.
+## Deploy on Vercel
+
+Import the repository root with the Vite preset. Use `npm run build` and the `dist` output directory. Vercel serves the contact endpoint from `api/contact.js`.
+
+To email inquiries, configure these server-side environment variables in Vercel and redeploy. For local email testing, fill in the root `.env` file and restart Vite. On a fresh checkout, copy `.env.example` to `.env` first.
+
+- `RESEND_API_KEY` — a Resend API key with sending permission.
+- `CONTACT_FROM` — a sender address on your verified Resend domain.
+- `CONTACT_TO` — the inbox that receives project inquiries.
+
+The visitor’s email is the reply-to address. In production, the form confirms submission once Resend accepts the message. If delivery is unavailable, visitors can retry with their entries intact. To also show a public email link, set `VITE_CONTACT_EMAIL` before building.

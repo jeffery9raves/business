@@ -5,7 +5,7 @@ import './style.css';
 const services = [
   ['Product engineering', 'Design and build web applications, internal tools, and platforms around the people who use them.', 'Product discovery · React applications · API development'],
   ['Cloud & architecture', 'Build a foundation that can handle more users, more data, and changes in how you operate.', 'System design · Cloud migration · Infrastructure as code'],
-  ['Delivery & reliability', 'Make releases predictable and give your team the tools to diagnose issues in production.', 'CI/CD · Observability · Performance engineering'],
+  ['Applied AI & training data', 'Build tools that search internal knowledge, then use expert annotations and real tasks to train and evaluate the models behind them.', 'Retrieval systems · Training data · Model evaluation'],
 ];
 
 const phases = [
@@ -16,39 +16,105 @@ const phases = [
 ];
 
 const projects = [
+  {
+    name: 'Reply Bench', category: 'AI training · Preference data', art: 'reply',
+    text: 'Turn side-by-side answer reviews into training examples for a support assistant.',
+    detail: 'A reviewer reads a refund policy and two proposed replies to the same customer. One promises a refund after the return window has closed. The reviewer selects the accurate reply, highlights the unsupported promise, and records the policy clause behind the decision. The resulting example pairs a preference with its rationale.',
+    preview: { title: 'Refund request / Answer pair', rows: [['Answer A', 'Promises a refund'], ['Answer B', 'Explains the deadline'], ['Reviewer choice', 'B · Policy § 3']] },
+    reference: ['Handshake AI program', 'https://support.joinhandshake.com/hc/en-us/articles/31620022060055-Introduction-to-the-Handshake-AI-program'],
+  },
+  {
+    name: 'Stockroom Trials', category: 'AI evaluation · Agent benchmarks', art: 'stockroom',
+    text: 'Test whether a purchasing agent can keep a shop stocked through a supplier delay.',
+    detail: 'Each run starts with the same inventory, cash balance, and sales forecast. On day three, a shipment slips. The agent can reorder, switch suppliers, or wait. An evaluator replays its decisions and scores the final ledger for missed orders and spend. Keeping the scenario fixed lets the team compare model versions.',
+    preview: { title: 'Scenario 07 / Supplier delay', rows: [['On hand', '18 units'], ['Daily demand', '8 units'], ['Next delivery', 'In 4 days']] },
+    reference: ['AfterQuery’s StoreBench', 'https://www.afterquery.com/blog/storebench'],
+  },
+  {
+    name: 'Brief Ledger', category: 'AI evaluation · Expert rubrics', art: 'brief',
+    text: 'Score an AI-written project handover against the records a team actually uses.',
+    detail: 'A domain expert assembles a kickoff note, a revised schedule, and a decision log. The task asks a model to write the incoming lead a handover. Reviewers grade each requirement separately, including whether the brief uses the revised date, assigns the right owner, and flags the unresolved dependency. A disputed score goes back to the source passage.',
+    preview: { title: 'Handover / Scoring sheet', rows: [['Revised date', 'Pass'], ['Decision owner', 'Pass'], ['Open dependency', 'Missing']] },
+    reference: ['Mercor’s rubric design work', 'https://work.mercor.com/explore?listingId=list_AAABoh_5IzK-FjrYsTBDUpmc'],
+  },
   { name: 'Meridian Freight', category: 'Logistics platform', text: 'A control room for time-sensitive shipments.', detail: 'This concept brings shipment status, exception handling, and handoffs into one operational view. Dispatchers can see which loads need attention and who owns the next action.', art: 'freight' },
   { name: 'Relay Systems', category: 'Developer tooling', text: 'A clearer view of what’s running in production.', detail: 'This concept connects deployments, service health, and incident timelines. A team can trace a change from release to alert and share the same view during an incident.', art: 'relay' },
+  {
+    name: 'Folio Review', category: 'AI document review', art: 'folio',
+    text: 'A renewal desk that links each contract deadline to its source clause.',
+    detail: 'A procurement analyst uploads a vendor agreement. The review queue pairs suggested renewal dates with excerpts from the signed document. When an amendment changes the notice period, the analyst resolves the conflict before adding a reminder to the team calendar.',
+    preview: { title: 'Renewal review', rows: [['Agreement', 'Facilities · Rev 2'], ['Notice period', '60 days'], ['Source', '§ 8.2 · Page 14']] },
+  },
+  {
+    name: 'Shift Ledger', category: 'Manufacturing operations', art: 'shift',
+    text: 'A shift handover log for production lines running around the clock.',
+    detail: 'A line lead records a stoppage, links the maintenance ticket, and assigns the follow-up to the incoming shift. The next operator sees the timeline beside the restart checklist and signs off after the first inspection.',
+    preview: { title: 'Line 04 / Handover', rows: [['05:42', 'Feed sensor stopped'], ['05:56', 'Sensor replaced'], ['06:10', 'Inspection due']] },
+  },
+  {
+    name: 'Bench Index', category: 'Technical knowledge search', art: 'bench',
+    text: 'A search tool that finds the right repair procedure for a specific equipment revision.',
+    detail: 'A service engineer enters a fault code and scans the machine label. The search narrows to manuals for that hardware revision and returns a passage with its wiring diagram. The engineer can open the original page before taking the panel apart.',
+    preview: { title: 'Fault E17 / Encoder', rows: [['Equipment', 'Drive unit · Rev C'], ['Manual', 'Service guide 4.1'], ['Match', 'Encoder wiring · p. 32']] },
+  },
+  {
+    name: 'Tally Dock', category: 'Inventory reconciliation', art: 'tally',
+    text: 'A receiving desk for resolving differences between purchase orders and deliveries.',
+    detail: 'A receiving clerk scans a pallet against an open purchase order. Short deliveries stay in an exception queue with the packing slip attached. Purchasing can accept a partial receipt and keep the remaining quantity open for the next truck.',
+    preview: { title: 'Receipt / PO 2084', rows: [['Ordered', '48 cartons'], ['Received', '45 cartons'], ['Balance', '3 outstanding']] },
+  },
 ];
 
 const email = import.meta.env.VITE_CONTACT_EMAIL?.trim();
 const nav = [['Capabilities', 'capabilities'], ['Approach', 'approach'], ['Work', 'work']];
 
 function Brand() {
-  return <a className="brand" href="#top"><img src="/mark.svg" width="32" height="32" alt="" /> <span>STRATUM<small>STUDIO</small></span></a>;
+  return <a className="brand" href="#top"><img src="/kernbeam.svg" width="36" height="36" alt="" /><span>Kernbeam</span></a>;
 }
 
 function Contact() {
-  const [prepared, setPrepared] = useState(false);
-  function onSubmit(event) {
+  const [status, setStatus] = useState('');
+  const [sending, setSending] = useState(false);
+  async function onSubmit(event) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
-    window.location.href = `mailto:${email}?subject=Project%20inquiry&body=${encodeURIComponent(body)}`;
-    setPrepared(true);
+    if (sending) return;
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    setSending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields),
+      });
+      const result = await response.json();
+      if (response.ok && result.received) {
+        form.reset();
+        setStatus(result.local ? 'Saved to your local development inbox.' : 'Thank you. Your inquiry has been sent.');
+      } else {
+        setStatus(result.error || 'Your inquiry could not be sent. Please try again.');
+      }
+    } catch {
+      setStatus('We could not confirm delivery. Please check your connection and try again.');
+    } finally {
+      setSending(false);
+    }
   }
   return <section id="contact" className="contact section">
     <span className="label">CONTACT</span>
     <h2>Let’s talk about<br />your next build.</h2>
     <p>Share what you’re building, where you’re stuck, and what a good outcome looks like.</p>
-    {email ? <form onSubmit={onSubmit}>
+    <form onSubmit={onSubmit}>
       <div className="fields">
         <label>Name<input name="name" autoComplete="name" required maxLength={100} /></label>
         <label>Work email<input name="email" autoComplete="email" type="email" required maxLength={254} /></label>
       </div>
       <label>Project details<textarea name="message" required rows="4" maxLength={2500} /></label>
-      <button className="button" type="submit">Open email draft</button>
-      {prepared && <p role="status">Send the draft from your email app. You can also reach us at <a href={`mailto:${email}`}>{email}</a>.</p>}
-    </form> : <p className="contact-status">Project inquiries will open when the studio inbox is connected.</p>}
+      <button className="button" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send inquiry'}</button>
+      <p role="status">{status}</p>
+      {email && <p>Or email <a href={`mailto:${email}`}>{email}</a>.</p>}
+    </form>
   </section>;
 }
 
@@ -69,16 +135,16 @@ function App() {
         <button className="menu" type="button" aria-expanded={menu} aria-controls="site-nav" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
         <nav id="site-nav" className={menu ? 'nav open' : 'nav'} aria-label="Main">
           {nav.map(([label, id]) => <a key={id} onClick={() => setMenu(false)} href={`#${id}`}>{label}</a>)}
-          <a className="nav-cta" onClick={() => setMenu(false)} href="#contact">Start a project</a>
+          <a className="nav-cta" onClick={() => setMenu(false)} href="#contact">Contact</a>
         </nav>
       </div>
     </header>
     <main id="main">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-content wrap">
-          <span className="label">SOFTWARE ENGINEERING STUDIO</span>
-          <h1 id="hero-title">Build for what’s<br /><em>next.</em></h1>
-          <p>We design and engineer software that holds up in production, from the first release to the next stage of growth.</p>
+          <span className="label">SOFTWARE &amp; AI ENGINEERING</span>
+          <h1 id="hero-title">Software for<br /><em>real work.</em></h1>
+          <p>We build custom software and AI tools for teams managing complex operations, from shipment tracking to searching technical records.</p>
           <div className="actions"><a className="button" href="#contact">Start a project</a><a className="button secondary" href="#work">Explore our work</a></div>
         </div>
       </section>
@@ -94,19 +160,27 @@ function App() {
         <div className="phases">{phases.map(([title, body], index) => <details key={title} name="phases" open={index === 0}><summary>{title}</summary><p>{body}</p></details>)}</div>
       </div></section>
       <section className="section wrap" id="work">
-        <div className="section-head"><div><span className="label">SELECTED CONCEPTS</span><h2>Engineering in practice.</h2></div><p>Two illustrative projects show how we approach complex workflows and production systems.</p></div>
+        <div className="section-head"><div><span className="label">SELECTED CONCEPTS</span><h2>Engineering in practice.</h2></div><p>Explore how expert feedback becomes AI training data, how teams test model decisions, and how software supports day-to-day operations.</p></div>
         <div className="projects">{projects.map(project => <article key={project.name}>
           <button className="project-button" type="button" onClick={() => setSelected(project)} aria-haspopup="dialog">
-            <div className={`art ${project.art}`} aria-hidden="true">{project.art === 'relay' && <div className="signal"><i /><i /><i /><i /><i /><i /><i /><i /></div>}</div>
+            <div className={`art ${project.art}`} aria-hidden="true">
+              {project.art === 'relay' && <div className="signal"><i /><i /><i /><i /><i /><i /><i /><i /></div>}
+              {project.preview && <div className="project-preview">
+                <strong>{project.preview.title}</strong>
+                {project.preview.rows.map(([key, value]) => <div className="preview-row" key={key}><span>{key}</span><b>{value}</b></div>)}
+              </div>}
+            </div>
             <div className="project-copy"><span className="label">{project.category}</span><h3>{project.name}</h3><p>{project.text}</p><span className="project-link">View concept</span></div>
           </button>
         </article>)}</div>
       </section>
       <Contact />
     </main>
-    <footer className="footer wrap"><Brand /><p>© {new Date().getFullYear()} Stratum Studio</p><a href="#top">Back to top</a></footer>
+    <footer className="footer wrap"><Brand /><p>© {new Date().getFullYear()} Kernbeam</p><a href="#top">Back to top</a></footer>
     <dialog ref={dialog} aria-labelledby="case-title" onClose={() => setSelected(null)}>
-      {selected && <><form method="dialog"><button className="close" type="submit" autoFocus>Close</button></form><span className="label">{selected.category} · Concept</span><h2 id="case-title">{selected.name}</h2><p>{selected.detail}</p></>}
+      {selected && <><form method="dialog"><button className="close" type="submit" autoFocus>Close</button></form><span className="label">{selected.category} · Concept</span><h2 id="case-title">{selected.name}</h2><p>{selected.detail}</p>
+        {selected.reference && <p className="project-reference">Industry reference · <a href={selected.reference[1]}>{selected.reference[0]}</a></p>}
+      </>}
     </dialog>
   </>;
 }

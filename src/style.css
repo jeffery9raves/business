@@ -27,8 +27,7 @@ h3 { font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -.045em; }
 .skip:focus { transform: none; }
 .header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; width: min(100% - 10vw, 1320px); margin: auto; min-height: 76px; }
-.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 750; letter-spacing: .12em; line-height: 1; }
-.brand small { display: block; color: var(--muted); font-size: .6875rem; margin-top: .28rem; letter-spacing: .25em; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; font-size: 1.5rem; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
 .nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
 .nav a, .footer a { text-decoration: none; }
 .nav a:hover, .footer a:hover { color: var(--accent); }
@@ -77,6 +76,20 @@ details p { padding: 0 .25rem 1.25rem; }
 .signal i:nth-child(3n) { height: 79%; }
 .signal i:nth-child(3n + 2) { height: 36%; }
 .signal i:last-child { height: 94%; }
+.art:has(.project-preview) { display: grid; place-items: center; container-type: inline-size; background: linear-gradient(135deg, var(--preview-bg), #151a1a); }
+.reply { --preview-bg: #254752; --preview-ink: #a9e4ec; }
+.stockroom { --preview-bg: #55452c; --preview-ink: #f2d392; }
+.brief { --preview-bg: #503e51; --preview-ink: #ecc4df; }
+.project-reference { margin-top: 1.25rem; font-size: .9rem; }
+.folio { --preview-bg: #594838; --preview-ink: #f3c993; }
+.shift { --preview-bg: #264154; --preview-ink: #a0d4ed; }
+.bench { --preview-bg: #45395b; --preview-ink: #d9bff5; }
+.tally { --preview-bg: #244b41; --preview-ink: #a4dec6; }
+.project-preview { width: 80%; padding: 3% 5%; border-radius: .35rem; background: #13181bea; box-shadow: 0 .7rem 2rem #0004; color: var(--preview-ink); font: 500 clamp(.64rem, 2.5cqw, .95rem)/1.35 ui-monospace, monospace; }
+.project-preview strong { display: block; padding-bottom: .6em; font-size: 1.2em; }
+.preview-row { display: flex; justify-content: space-between; gap: .6em; padding: .45em 0; border-top: 1px solid #ffffff24; }
+.preview-row span { color: #bec5c5; }
+.preview-row b { text-align: right; }
 .project-copy { padding: clamp(1.2rem, 3vw, 2rem); }
 .project-copy h3 { margin: .4rem 0; }
 .project-link { display: inline-block; margin-top: 1.15rem; color: var(--accent); text-decoration: underline; text-underline-offset: .23em; }
